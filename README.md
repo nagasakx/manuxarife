@@ -6,4 +6,4 @@ Cadastro e consulta de estruturas de manutenção (equipamento e peças). App we
 - **Instalar:** no Android (Chrome), menu ⋮ > Instalar app. No iPhone (Safari), Compartilhar > Adicionar à Tela de Início.
 - **Novos usuários:** criam a conta no app; o administrador aprova na aba **Equipe**.
 - **Publicar mudanças:** todo commit na branch `main` atualiza o site (GitHub Pages).
-- **Banco:** `banco.sql` (criação inicial) e `banco-02.sql` (administrador e proteções) e `banco-03.sql` (promover e excluir contas), nesta ordem. Já aplicados no projeto atual.
+- **Banco:** `banco.sql` (criação inicial) e `banco-02.sql` (administrador e proteções) e `banco-03.sql` (promover e excluir contas) e `banco-04.sql` (mudar nome), nesta ordem. Já aplicados no projeto atual.

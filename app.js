@@ -116,9 +116,20 @@ async function renderUsers() {
   try {
     const users = ok(await sb.from('perfis').select('*').order('criado_em'));
     $('users').innerHTML = users.map(u => `<div class="row"><div><div class="code">${esc(u.nome || u.email)}</div><div class="desc">${esc(u.email)} · ${u.admin ? 'administrador' : u.aprovado ? 'liberado' : 'aguardando aprovação'}</div></div>${
-      u.id === me.id ? '' : `<div class="acts"><button class="btn ${u.aprovado ? '' : 'main'}" data-user="${u.id}" data-ok="${!u.aprovado}">${u.aprovado ? 'Bloquear' : 'Aprovar'}</button><button class="btn" data-adm="${u.id}" data-ok="${!u.admin}" data-name="${esc(u.nome || u.email)}">${u.admin ? 'Remover administrador' : 'Tornar administrador'}</button><button class="btn danger" data-kill="${u.id}" data-name="${esc(u.nome || u.email)}">Excluir conta</button></div>`}</div>`).join('');
+      `<div class="acts"><button class="btn" data-rename="${u.id}" data-name="${esc(u.nome || '')}">Mudar nome</button>${u.id === me.id ? '' : `<button class="btn ${u.aprovado ? '' : 'main'}" data-user="${u.id}" data-ok="${!u.aprovado}">${u.aprovado ? 'Bloquear' : 'Aprovar'}</button><button class="btn" data-adm="${u.id}" data-ok="${!u.admin}" data-name="${esc(u.nome || u.email)}">${u.admin ? 'Remover administrador' : 'Tornar administrador'}</button><button class="btn danger" data-kill="${u.id}" data-name="${esc(u.nome || u.email)}">Excluir conta</button>`}</div>`}</div>`).join('');
   } catch { $('users').innerHTML = '<p class="empty">Não foi possível carregar a equipe.</p>'; }
 }
+
+async function rename(id, current) {
+  const nome = prompt('Novo nome:', current)?.trim();
+  if (!nome || nome === current) return;
+  const {error} = await sb.rpc('definir_nome', {alvo: id, novo: nome});
+  if (error) return toast('Não foi possível mudar o nome: ' + error.message);
+  if (id === me.id) me.nome = nome;
+  toast('Nome alterado.');
+  if (!$('equipe').hidden) renderUsers();
+}
+$('myName').onclick = () => me && rename(me.id, me.nome || '');
 
 document.querySelector('nav').onclick = e => e.target.dataset.page && page(e.target.dataset.page);
 $('search').oninput = renderSearch;
@@ -143,6 +154,7 @@ document.querySelector('main').addEventListener('click', e => {
     write(async () => ok(await sb.from('referencias').delete().eq('codigo', row.codigo)), 'Descrição excluída.', () => upsert('referencias', [row]));
   }
   const team = (request, msg) => request.then(r => { toast(r.error ? 'Não foi possível alterar: ' + r.error.message : msg); renderUsers(); });
+  if (d.rename) rename(d.rename, d.name);
   if (d.user) team(sb.from('perfis').update({aprovado: d.ok === 'true'}).eq('id', d.user), 'Acesso atualizado.');
   if (d.adm) {
     const on = d.ok === 'true';
