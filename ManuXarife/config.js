@@ -1,2 +1,2 @@
-const SUPABASE_URL='COLE_A_URL_DO_PROJETO';
-const SUPABASE_KEY='COLE_A_CHAVE_PUBLICA';
+const SUPABASE_URL='https://kserkkulorqgcxmstkhu.supabase.co';
+const SUPABASE_KEY='sb_publishable_aR11oJpO2rzdPidXXpZjvA_21QypPZp';
