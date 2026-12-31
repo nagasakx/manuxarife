@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>Manutenção | Estrutura de Peças</title>
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#172536;--muted:#64748b;--line:#dce4ed;--brand:#174d7a;--brand2:#0f3556;--soft:#eaf2f9;--green:#16834a;--red:#bd3434;--amber:#a65b09;--shadow:0 8px 24px #19324b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--brand2),var(--brand));color:white;padding:22px max(18px,calc((100% - 1180px)/2));box-shadow:0 4px 16px #10243a22}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:12px;background:#ffffff1c;display:grid;place-items:center;font-size:23px}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:#d6e5f2;font-size:12px}.status{font-size:12px;color:#d6e5f2}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;padding:0 12px;box-shadow:0 3px 10px #142c4208}
+.tab{border:0;background:none;padding:15px 20px;color:var(--muted);font-weight:700;cursor:pointer;border-bottom:3px solid transparent}.tab.active{color:var(--brand);border-bottom-color:var(--brand)}
+main{max-width:1180px;margin:24px auto;padding:0 18px 50px}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 17px}.heading h2{font-size:21px;margin:0}.heading p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h3{margin:0 0 13px;font-size:15px}.muted{color:var(--muted)}label{display:block;font-size:12px;font-weight:700;color:#526276;margin:0 0 6px}
+input,textarea,select{width:100%;border:1px solid #cbd6e2;border-radius:9px;padding:11px 12px;background:white;color:var(--ink);font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:#4384b5;box-shadow:0 0 0 3px #4384b51c}textarea{resize:vertical;min-height:120px}.field{margin-bottom:12px}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+.btn{border:1px solid transparent;border-radius:9px;padding:10px 13px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}.primary{background:var(--brand);color:white}.success{background:var(--green);color:white}.outline{background:#fff;border-color:#b9c9d8;color:var(--brand)}.danger{background:#fff1f0;border-color:#f0c5c2;color:var(--red)}.small{padding:6px 9px;font-size:12px}.btn:hover{filter:brightness(.97)}button:focus-visible{outline:3px solid #80b9e8;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}.stat strong{display:block;font-size:23px;color:var(--brand)}.stat span{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.chip{border:1px solid #cbd9e6;background:var(--soft);color:var(--brand);border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.result{margin-top:14px}.parent{border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px;background:#fff}.parent-head{background:var(--soft);border:1px solid #d4e3f0;border-radius:9px;padding:12px;margin-bottom:9px}.tag{font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--brand)}.parent-code{font-size:18px;font-weight:800;color:var(--brand);margin-top:3px}.parent-desc{color:#45566a;margin-top:2px}.count{float:right;background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid #edf1f5}.item:last-child{border:0}.item-code{font-weight:800}.item-desc{font-size:12px;color:var(--muted)}.empty{padding:22px;text-align:center;color:var(--muted);background:#f8fafc;border:1px dashed var(--line);border-radius:10px}
+.notice{padding:10px 12px;background:#fff8e9;border-left:3px solid #d68b20;border-radius:7px;color:#78500d;font-size:12px;margin:10px 0}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.item>div:first-child{flex:1;min-width:0}.item.hit{background:#fff8e1}.qty{width:80px!important;flex:none}.toast button{margin-left:12px;background:none;border:0;color:#9fd0ff;font-weight:800;cursor:pointer}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142536;color:white;padding:11px 16px;border-radius:10px;box-shadow:0 8px 25px #0003;z-index:20;display:none;max-width:calc(100% - 30px)}
+@media(max-width:760px){main{margin:16px auto;padding:0 12px 35px}.grid{display:block}.card{margin-bottom:12px}.stats{grid-template-columns:repeat(2,1fr)}.heading{align-items:start;flex-direction:column}.tab{padding:13px 10px;font-size:12px;flex:1}.header-inner{align-items:flex-start}.status{display:none}.row.mobile-stack{align-items:stretch;flex-direction:column}.row.mobile-stack>*{width:100%}}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#e9ecee;--ink:#161c22;--brand:#1f2a33;--brand2:#12191f;--soft:#fff3c4;--line:#cfd5da}
+body{font-family:"Barlow",system-ui,sans-serif}
+header{background:var(--brand2);border-bottom:6px solid;border-image:repeating-linear-gradient(135deg,#f5b800 0 12px,#12191f 12px 24px) 6;padding-top:env(safe-area-inset-top)}
+.card,.stat{border-radius:6px;box-shadow:none;border:1px solid var(--line)}
+input,textarea,.btn{min-height:46px;border-radius:6px;font-size:16px}
+.btn.primary,.btn.success{background:#f5b800;border-color:#f5b800;color:#161c22;font-weight:700}
+.tab.active{color:#161c22;border-color:#f5b800}
+.item-code{font-size:1.1rem;font-weight:700;letter-spacing:.02em}
+#auth{position:fixed;inset:0;z-index:50;background:var(--brand2);display:grid;place-items:center;padding:20px;overflow:auto}
+#auth[hidden]{display:none}#auth .card{width:min(380px,100%);display:grid;gap:10px;background:#fff}
+@media(max-width:700px){nav{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;z-index:20;display:flex;background:#fff;border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom)!important;margin:0}
+nav .tab{flex:1;white-space:normal;font-size:13px;padding:14px 4px;margin:0}main{padding-bottom:110px!important}.span-6{grid-column:1/-1!important}#toast{bottom:90px!important}}
+</style></head>
+<body><div id="auth"><form class="card" id="af"><h2>Estrutura de Manutenção</h2><input id="aName" placeholder="Seu nome (só no cadastro)" autocomplete="name"><input id="aMail" type="email" placeholder="E-mail" required autocomplete="email"><input id="aPass" type="password" placeholder="Senha (mínimo 6 caracteres)" minlength="6" required><button class="btn primary">Entrar</button><button type="button" class="btn outline" id="aNew">Criar conta</button><p id="aMsg" role="status"></p></form></div>
+<header><div class="header-inner"><div class="brand"><div class="logo">⚙</div><div><h1>Estrutura de Manutenção</h1><p>Cadastro, consulta e controle de peças de reposição</p></div></div><div class="status" id="saveStatus">● Conectando</div></div></header>
+<nav aria-label="Navegação principal">
+<button class="tab active" data-page="consulta">Consultar estruturas</button>
+<button class="tab" data-page="montar">Montar Pai / Filho</button>
+<button class="tab" data-page="base">Base de referências</button>
+</nav>
+<main>
+<section id="consulta" class="page active">
+<div class="heading"><div><h2>Consulta de estruturas</h2><p>Pesquise por código, TAG ou descrição de equipamento e componente.</p></div></div>
+<div class="card">
+<label for="search">Pesquisar na base e nas estruturas</label>
+<div class="row mobile-stack"><input id="search" placeholder="Ex.: EQ-1042, rolamento, bomba..." autocomplete="off"><button class="btn outline" id="clearSearch">Limpar busca</button></div>
+<div id="suggestions" class="chips"></div>
+</div>
+<div id="results" class="result"></div>
+</section>
+<section id="montar" class="page">
+<div class="heading"><div><h2>Montagem de estrutura</h2><p>Vincule componentes de reposição a um equipamento (Código Pai).</p></div></div>
+<div class="grid">
+<div class="card span-6">
+<h3>1. Identifique o equipamento</h3>
+<div class="field"><label for="parentCode">Código Pai / TAG</label><input id="parentCode" placeholder="Ex.: EQ-1042" autocomplete="off"></div>
+<div id="parentPreview" class="notice">Informe o código pai para começar.</div>
+<div class="field"><label for="parentDesc">Descrição do equipamento (opcional)</label><input id="parentDesc" placeholder="Descrição para cadastrar ou atualizar"></div>
+<button class="btn primary" id="saveParent">Salvar equipamento</button>
+</div>
+<div class="card span-6">
+<h3>2. Adicione um componente</h3>
+<div class="field"><label for="childCode">Código Filho / Peça</label><input id="childCode" placeholder="Ex.: ROL-6205" autocomplete="off"></div>
+<div class="field"><label for="childQty">Quantidade por equipamento</label><input id="childQty" type="number" min="1" step="1" value="1"></div>
+<div id="childPreview" class="hint">A descrição será preenchida se o código existir na base.</div>
+<div class="field" style="margin-top:12px"><label for="childDesc">Descrição do componente (opcional)</label><input id="childDesc" placeholder="Cadastrar descrição se ainda não existir"></div>
+<button class="btn success" id="addChild">+ Vincular componente</button>
+</div>
+<div class="card span-12"><div id="editList" class="empty">Selecione ou informe um código pai para visualizar os componentes.</div></div>
+</div>
+</section>
+<section id="base" class="page">
+<div class="heading"><div><h2>Base de referências</h2><p>Gerencie descrições, importações e cópias de segurança.</p></div></div>
+<div class="stats">
+<div class="stat"><strong id="statRefs">0</strong><span>Referências cadastradas</span></div>
+<div class="stat"><strong id="statParents">0</strong><span>Equipamentos cadastrados</span></div>
+<div class="stat"><strong id="statLinks">0</strong><span>Vínculos de componentes</span></div>
+<div class="stat"><strong id="statMissing">0</strong><span>Códigos sem descrição</span></div>
+</div>
+<div class="grid">
+<div class="card span-6">
+<h3>Cadastrar ou editar referência</h3>
+<div class="field"><label for="refCode">Código</label><input id="refCode" placeholder="Ex.: ROL-6205"></div>
+<div class="field"><label for="refDesc">Descrição</label><input id="refDesc" placeholder="Descrição completa da peça"></div>
+<div class="actions"><button class="btn primary" id="saveRef">Salvar referência</button><button class="btn outline" id="clearRef">Limpar</button><button class="btn danger" id="delRef">Excluir referência</button></div>
+<p class="hint">Se o código já existir, a descrição será atualizada.</p>
+</div>
+<div class="card span-6">
+<h3>Localizar referência</h3>
+<div class="field"><label for="refSearch">Filtrar por código ou descrição</label><input id="refSearch" placeholder="Digite para filtrar..."></div>
+<div id="refList"></div>
+</div>
+<div class="card span-12">
+<h3>Importação em lote</h3>
+<p class="hint">Formato aceito: <b>CODIGO;DESCRICAO</b>, um registro por linha. Também aceita CSV separado por vírgula ou tabulação.</p>
+<textarea id="bulk" placeholder="EQ-1042;Bomba centrífuga principal&#10;ROL-6205;Rolamento 6205 2RS"></textarea>
+<div class="actions" style="margin-top:10px"><button class="btn success" id="importText">Importar texto</button><label class="btn outline" for="csvFile" style="margin:0;cursor:pointer">Selecionar CSV / TXT</label><input type="file" id="csvFile" accept=".csv,.txt,text/plain" hidden></div>
+<p id="importInfo" class="hint"></p>
+</div>
+<div class="card span-12">
+<h3>Backup e restauração</h3>
+<p class="hint">Exporte regularmente o arquivo JSON e guarde uma cópia em local seguro. Os dados atuais ficam armazenados no navegador deste dispositivo.</p>
+<div class="actions"><button class="btn primary" id="export">Exportar backup JSON</button><label class="btn outline" for="jsonFile" style="margin:0;cursor:pointer">Restaurar backup</label><input type="file" id="jsonFile" accept=".json,application/json" hidden><button class="btn outline" id="exportCsv">Exportar referências CSV</button><button class="btn outline" id="exportBom">Exportar estruturas CSV</button><button class="btn danger" id="demo">Carregar dados de exemplo</button></div>
+</div>
+</div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const KEY='manutencao_estrutura_v2';
+let db={baseRef:{},estrutura:{},qtd:{}};
+const $=id=>document.getElementById(id);
+const norm=v=>String(v??'').trim().toUpperCase();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const desc=c=>db.baseRef[norm(c)]||'Descrição não cadastrada';
+const fold=v=>norm(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const qty=(p,c)=>db.qtd[p+'|'+c]||1;
+function notify(msg,undo){const t=$('toast');t.textContent=msg;if(undo){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{undo();t.style.display='none'};t.appendChild(b)}t.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display='none',undo?8000:2600)}
+function refresh(){stats();renderSearch();renderEditor();renderRefs()}
+function destructive(msg,fn){const before=JSON.stringify(db);fn();save();refresh();notify(msg,()=>{db=JSON.parse(before);save();refresh()})}
+function clean(d){const obj=o=>o&&typeof o==='object'&&!Array.isArray(o);if(!d||!obj(d.baseRef)||!obj(d.estrutura))throw Error();const out={baseRef:{},estrutura:{},qtd:obj(d.qtd)?d.qtd:{}};for(const[c,v]of Object.entries(d.baseRef))out.baseRef[norm(c)]=String(v);for(const[p,l]of Object.entries(d.estrutura)){if(!Array.isArray(l))throw Error();out.estrutura[norm(p)]=[...new Set(l.map(norm).filter(Boolean))]}return out}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));$('saveStatus').textContent='● Dados salvos neste dispositivo';stats()}catch(e){notify('Não foi possível salvar. Verifique o espaço disponível no navegador.');$('saveStatus').textContent='⚠ Falha ao salvar'}}
+function load(){let raw=null;try{raw=localStorage.getItem(KEY);if(raw)db=clean(JSON.parse(raw))}catch(e){try{if(raw)localStorage.setItem(KEY+'_corrompido',raw)}catch(x){}notify('Não foi possível ler os dados locais. Importe um backup para recuperar.')}stats()}
+function page(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='consulta')renderSearch();if(name==='montar')renderEditor();if(name==='base'){stats();renderRefs()}}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+function stats(){const parents=Object.keys(db.estrutura);let links=0,missing=0;parents.forEach(p=>(db.estrutura[p]||[]).forEach(c=>{links++;if(!db.baseRef[c])missing++}));$('statRefs').textContent=Object.keys(db.baseRef).length;$('statParents').textContent=parents.length;$('statLinks').textContent=links;$('statMissing').textContent=missing}
+function renderSearch(){const term=fold($('search').value);const has=c=>fold(c).includes(term)||fold(desc(c)).includes(term);const parents=Object.keys(db.estrutura).sort();$('suggestions').innerHTML=parents.slice(0,14).map(p=>`<button class="chip" data-pick="${esc(p)}">${esc(p)}</button>`).join('');$('suggestions').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{$('search').value=b.dataset.pick;renderSearch()});
+let found=parents.filter(p=>!term||has(p)||(db.estrutura[p]||[]).some(has));
+if(!parents.length){$('results').innerHTML='<div class="empty">Nenhum equipamento cadastrado. Acesse “Montar Pai / Filho” para criar a primeira estrutura.</div>';return}
+if(!found.length){$('results').innerHTML='<div class="empty">Nenhum resultado encontrado. Tente outro código ou descrição.</div>';return}
+$('results').innerHTML=found.slice(0,100).map(p=>{let children=db.estrutura[p]||[];return `<article class="parent"><div class="parent-head"><span class="tag">EQUIPAMENTO / CÓDIGO PAI</span><span class="count">${children.length} componente(s)</span><div class="parent-code">${esc(p)}</div><div class="parent-desc">${esc(desc(p))}</div></div>${children.length?children.map(c=>`<div class="item${term&&has(c)?' hit':''}"><div><div class="item-code">${esc(c)}</div><div class="item-desc">${esc(desc(c))}</div></div><b>${esc(qty(p,c))} un.</b></div>`).join(''):'<div class="hint">Nenhum componente vinculado.</div>'}<div class="actions" style="margin-top:10px"><button class="btn outline small" data-edit="${esc(p)}">Editar estrutura</button></div></article>`}).join('');
+$('results').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{$('parentCode').value=b.dataset.edit;$('parentDesc').value='';page('montar')})}
+$('search').addEventListener('input',renderSearch);$('clearSearch').onclick=()=>{$('search').value='';renderSearch()};
+function renderEditor(){const p=norm($('parentCode').value);if(!p){$('parentPreview').textContent='Informe o código pai para começar.';$('editList').className='empty';$('editList').textContent='Selecione ou informe um código pai para visualizar os componentes.';return}
+$('parentPreview').textContent=db.baseRef[p]?`${p}: ${db.baseRef[p]}`:`${p}: ainda não possui descrição na base.`;if(!$('parentDesc').value&&db.baseRef[p])$('parentDesc').value=db.baseRef[p];
+const children=db.estrutura[p]||[];$('editList').className='';$('editList').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><h3 style="margin:0">Componentes de ${esc(p)} (${children.length})</h3><button class="btn danger small" id="deleteParent">Excluir estrutura</button></div>`+(children.length?children.map(c=>`<div class="item"><div><div class="item-code">${esc(c)}</div><div class="item-desc">${esc(desc(c))}</div></div><input class="qty" type="number" min="1" step="1" value="${esc(qty(p,c))}" data-qty="${esc(c)}" aria-label="Quantidade de ${esc(c)}"><button class="btn danger small" data-remove="${esc(c)}">Remover</button></div>`).join(''):'<div class="empty">Nenhum componente vinculado a este equipamento.</div>');
+$('editList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeChild(p,b.dataset.remove));$('editList').querySelectorAll('[data-qty]').forEach(i=>i.onchange=()=>{const n=Math.max(1,parseInt(i.value,10)||1);i.value=n;db.qtd[p+'|'+i.dataset.qty]=n;save();notify('Quantidade atualizada.')});$('deleteParent').onclick=()=>destructive(`Estrutura de ${p} excluída.`,()=>{(db.estrutura[p]||[]).forEach(c=>delete db.qtd[p+'|'+c]);delete db.estrutura[p]});
+}
+$('parentCode').addEventListener('input',()=>{ $('parentDesc').value='';renderEditor()});
+$('saveParent').onclick=()=>{const p=norm($('parentCode').value),d=$('parentDesc').value.trim();if(!p)return notify('Informe o código pai.');if(d)db.baseRef[p]=d;if(!db.estrutura[p])db.estrutura[p]=[];save();renderEditor();notify('Equipamento salvo.')};
+$('childCode').addEventListener('input',()=>{const c=norm($('childCode').value);$('childPreview').textContent=c?(db.baseRef[c]?`${c}: ${db.baseRef[c]}`:'Código não encontrado na base. Você pode cadastrar a descrição abaixo.'):'A descrição será preenchida se o código existir na base.'});
+$('addChild').onclick=()=>{const p=norm($('parentCode').value),c=norm($('childCode').value),d=$('childDesc').value.trim();if(!p)return notify('Informe primeiro o código pai.');if(!c)return notify('Informe o código do componente.');if(p===c)return notify('Pai e filho não podem ter o mesmo código.');if(d&&!db.baseRef[c])db.baseRef[c]=d;if(!db.estrutura[p])db.estrutura[p]=[];if(db.estrutura[p].includes(c))return notify('Este componente já está vinculado.');db.estrutura[p].push(c);db.qtd[p+'|'+c]=Math.max(1,parseInt($('childQty').value,10)||1);$('childQty').value=1;$('childCode').value='';$('childDesc').value='';$('childPreview').textContent='A descrição será preenchida se o código existir na base.';save();renderEditor();$('childCode').focus();notify('Componente vinculado com sucesso.')};
+function removeChild(p,c){destructive('Componente removido.',()=>{db.estrutura[p]=db.estrutura[p].filter(x=>x!==c);delete db.qtd[p+'|'+c]})}
+function clearRef(){$('refCode').value='';$('refDesc').value=''}
+$('saveRef').onclick=()=>{const c=norm($('refCode').value),d=$('refDesc').value.trim();if(!c||!d)return notify('Preencha código e descrição.');db.baseRef[c]=d;save();clearRef();renderRefs();notify('Referência salva.')};
+$('clearRef').onclick=clearRef;
+$('delRef').onclick=()=>{const c=norm($('refCode').value);if(!db.baseRef[c])return notify('Escolha uma referência cadastrada.');destructive('Descrição excluída. Os vínculos foram mantidos.',()=>delete db.baseRef[c]);clearRef()};
+const onEnter=(ids,btn)=>ids.forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$(btn).click()}));
+onEnter(['childCode','childQty','childDesc'],'addChild');onEnter(['parentCode','parentDesc'],'saveParent');onEnter(['refCode','refDesc'],'saveRef');
+window.addEventListener('storage',e=>{if(e.key===KEY){load();refresh()}});
+$('refSearch').oninput=renderRefs;
+function renderRefs(){const term=norm($('refSearch').value);const entries=Object.entries(db.baseRef).filter(([c,d])=>!term||c.includes(term)||norm(d).includes(term)).sort((a,b)=>a[0].localeCompare(b[0])).slice(0,100);$('refList').innerHTML=entries.length?`<div class="table-wrap"><table><thead><tr><th>Código</th><th>Descrição</th><th></th></tr></thead><tbody>${entries.map(([c,d])=>`<tr><td><b>${esc(c)}</b></td><td>${esc(d)}</td><td><button class="btn outline small" data-ref="${esc(c)}">Editar</button></td></tr>`).join('')}</tbody></table></div><p class="hint">Exibindo até 100 resultados.</p>`:'<div class="empty">Nenhuma referência encontrada.</div>';$('refList').querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{$('refCode').value=b.dataset.ref;$('refDesc').value=db.baseRef[b.dataset.ref];$('refCode').focus()})}
+function parseLines(text){let added=0,updated=0,invalid=0;for(const raw of text.split(/\r?\n/)){const line=raw.trim();if(!line)continue;const i=line.search(/[;\t,]/);if(i<1){invalid++;continue}const c=norm(line.slice(0,i).replace(/^"|"$/g,''));const d=line.slice(i+1).trim().replace(/^"|"$/g,'').replace(/""/g,'"');if(!c||!d||['CODIGO','CÓDIGO'].includes(c)){invalid++;continue}if(db.baseRef[c])updated++;else added++;db.baseRef[c]=d}save();return{added,updated,invalid}}
+function importText(text){if(!text.trim())return notify('Selecione ou cole os dados primeiro.');const r=parseLines(text);$('importInfo').textContent=`${r.added} novas, ${r.updated} atualizadas e ${r.invalid} linhas ignoradas.`;renderRefs();notify('Importação concluída.')}
+$('importText').onclick=()=>{importText($('bulk').value);$('bulk').value=''};
+$('csvFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>importText(reader.result);reader.readAsText(f,'UTF-8');e.target.value=''};
+$('export').onclick=()=>download('backup-estrutura-manutencao.json',JSON.stringify({versao:2,exportadoEm:new Date().toISOString(),...db},null,2),'application/json');
+function download(name,data,type){const blob=new Blob([data],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportCsv').onclick=()=>{const rows=[['CODIGO','DESCRICAO'],...Object.entries(db.baseRef).sort((a,b)=>a[0].localeCompare(b[0]))];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download('referencias-manutencao.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('exportBom').onclick=()=>{const rows=[['PAI','DESCRICAO_PAI','FILHO','DESCRICAO_FILHO','QUANTIDADE']];Object.keys(db.estrutura).sort().forEach(p=>db.estrutura[p].forEach(c=>rows.push([p,desc(p),c,desc(c),qty(p,c)])));download('estruturas-manutencao.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')};
+$('jsonFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=clean(JSON.parse(reader.result));if(!confirm('A restauração substituirá os dados atuais. Deseja continuar?'))return;db=d;save();renderRefs();renderSearch();renderEditor();notify('Backup restaurado.')}catch(err){notify('Backup inválido ou em formato não reconhecido.')}};reader.readAsText(f,'UTF-8');e.target.value=''};
+$('demo').onclick=()=>{if(!confirm('Adicionar dados de demonstração à base atual?'))return;Object.assign(db.baseRef,{'EQ-1042':'Bomba centrífuga principal - Linha A','EQ-2080':'Redutor de velocidade - Transportador 02','ROL-6205':'Rolamento rígido de esferas 6205 2RS','SEL-019':'Selo mecânico eixo 25 mm Viton','JUN-882':'Jogo de juntas de vedação corpo da bomba','ACO-310':'Elemento elástico para acoplamento','RET-045':'Retentor duplo lábio 45x65x10 mm'});db.estrutura['EQ-1042']=['ROL-6205','SEL-019','JUN-882','ACO-310'];db.estrutura['EQ-2080']=['ROL-6205','RET-045','ACO-310'];save();renderRefs();renderSearch();notify('Dados de exemplo adicionados.')};
+load();renderSearch();renderRefs();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script>
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),say=t=>$('aMsg').textContent=t,status=t=>$('saveStatus').textContent=t;
+const PK={equipamentos:['codigo'],referencias:['codigo'],componentes:['pai','filho']};
+let snap=null,queue=Promise.resolve(),pending=0;
+function rows(){const r={equipamentos:{},referencias:{},componentes:{}};for(const[c,d]of Object.entries(db.baseRef))r.referencias[c]={codigo:c,descricao:d};for(const[p,l]of Object.entries(db.estrutura)){r.equipamentos[p]={codigo:p};for(const f of l)r.componentes[p+'|'+f]={pai:p,filho:f,qtd:qty(p,f)}}return r}
+const ok=r=>{if(r.error)throw r.error;return r.data};
+async function all(t){let out=[],i=0,d;do{let q=sb.from(t).select('*');PK[t].forEach(k=>q=q.order(k));d=ok(await q.range(i,i+999));out=out.concat(d);i+=1000}while(d.length===1000);return out}
+async function pull(){const[e,r,c]=await Promise.all(Object.keys(PK).map(all));db={baseRef:{},estrutura:{},qtd:{}};r.forEach(x=>db.baseRef[x.codigo]=x.descricao);e.forEach(x=>db.estrutura[x.codigo]=[]);c.forEach(x=>{(db.estrutura[x.pai]??=[]).push(x.filho);db.qtd[x.pai+'|'+x.filho]=x.qtd});snap=rows();localStorage.setItem(KEY,JSON.stringify(db));refresh();status('● Sincronizado')}
+async function push(n){for(const t in PK){const up=Object.keys(n[t]).filter(k=>JSON.stringify(n[t][k])!==JSON.stringify(snap[t][k])).map(k=>n[t][k]);for(let i=0;i<up.length;i+=500)ok(await sb.from(t).upsert(up.slice(i,i+500)))}for(const t of['componentes','referencias','equipamentos'])for(const k in snap[t])if(!n[t][k]){const m={};PK[t].forEach(c=>m[c]=snap[t][k][c]);ok(await sb.from(t).delete().match(m))}snap=n}
+save=function(){stats();if(!snap)return;const n=rows();pending++;status('Salvando…');queue=queue.then(()=>push(n)).then(()=>{if(!--pending)status('● Sincronizado')}).catch(async()=>{pending=0;status('⚠ Não salvo');notify('Falha ao salvar. Verifique a internet e refaça a alteração.');await pull().catch(()=>{})})};
+async function enter(){const{data:{session}}=await sb.auth.getSession();if(!session)return;try{const p=ok(await sb.from('perfis').select('aprovado').eq('id',session.user.id).single());if(!p.aprovado)return say('Conta criada. Aguarde a aprovação do administrador e toque em Entrar.');await pull();$('auth').hidden=true}catch(e){say('Não foi possível carregar os dados. Verifique a internet.')}}
+$('af').onsubmit=async e=>{e.preventDefault();say('Entrando…');const{error}=await sb.auth.signInWithPassword({email:$('aMail').value,password:$('aPass').value});if(error)return say('Não foi possível entrar. Confira e-mail e senha.');enter()};
+$('aNew').onclick=async()=>{if(!$('aName').value.trim()||!$('af').reportValidity())return say('Preencha nome, e-mail e senha.');const{error}=await sb.auth.signUp({email:$('aMail').value,password:$('aPass').value,options:{data:{nome:$('aName').value.trim()}}});if(error)return say('Cadastro não realizado: '+error.message);enter()};
+const out=document.createElement('button');out.className='btn outline small';out.textContent='Sair';out.onclick=async()=>{await queue;await sb.auth.signOut();localStorage.removeItem(KEY);location.reload()};document.querySelector('.header-inner').appendChild(out);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&snap&&!pending)pull().catch(()=>{})});
+enter();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body>
+</html>
