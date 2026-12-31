@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12191f">
+<title>ManuXarife</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="auth">
+  <form id="af" class="box">
+    <h1>ManuXarife</h1>
+    <p>Estruturas e peças de manutenção</p>
+    <label id="lName" hidden>Seu nome<input id="aName" autocomplete="name"></label>
+    <label>E-mail<input id="aMail" type="email" autocomplete="email" required></label>
+    <label>Senha<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
+    <button class="btn main" id="aGo">Entrar</button>
+    <button type="button" class="btn" id="aMode">Criar conta</button>
+    <p id="aMsg" role="status"></p>
+  </form>
+</div>
+
+<header>
+  <strong>ManuXarife</strong>
+  <span id="status" role="status">Conectando…</span>
+  <button class="btn ghost" id="reload">Atualizar</button>
+  <button class="btn ghost" id="out">Sair</button>
+</header>
+
+<nav aria-label="Seções">
+  <button data-page="consulta" class="on">Consultar</button>
+  <button data-page="montar" class="edit">Montar</button>
+  <button data-page="base">Referências</button>
+  <button data-page="equipe" id="navTeam" hidden>Equipe</button>
+</nav>
+
+<main>
+  <section id="consulta">
+    <input id="search" type="search" placeholder="Código, TAG ou descrição" aria-label="Pesquisar">
+    <div id="results"></div>
+  </section>
+
+  <section id="montar" hidden>
+    <form class="box" id="fLink">
+      <h2>Vincular peça a um equipamento</h2>
+      <label>Equipamento (código pai)<input id="pCode" list="codes" autocapitalize="characters" required></label>
+      <label>Descrição do equipamento<input id="pDesc"></label>
+      <label>Peça (código filho)<input id="cCode" list="codes" autocapitalize="characters"></label>
+      <label>Descrição da peça<input id="cDesc"></label>
+      <label>Quantidade<input id="cQty" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+      <button class="btn main">Salvar</button>
+      <p class="hint">Sem código de peça, salva apenas o equipamento.</p>
+    </form>
+    <div id="editor"></div>
+  </section>
+
+  <section id="base" hidden>
+    <p id="stats"></p>
+    <form class="box edit" id="fRef">
+      <h2>Cadastrar ou editar referência</h2>
+      <label>Código<input id="rCode" autocapitalize="characters" required></label>
+      <label>Descrição<input id="rDesc" required></label>
+      <button class="btn main">Salvar referência</button>
+    </form>
+    <div class="box">
+      <h2>Referências</h2>
+      <input id="rFilter" type="search" placeholder="Filtrar" aria-label="Filtrar referências">
+      <div id="refs"></div>
+    </div>
+    <div class="box edit">
+      <h2>Importar</h2>
+      <label>Uma linha por item: CODIGO;DESCRICAO<textarea id="bulk" rows="4"></textarea></label>
+      <button class="btn" id="bImport">Importar texto</button>
+      <label class="btn">Abrir CSV ou backup JSON<input type="file" id="file" accept=".csv,.txt,.json" hidden></label>
+    </div>
+    <div class="box">
+      <h2>Exportar</h2>
+      <button class="btn" id="xRefs">Referências (CSV)</button>
+      <button class="btn" id="xBom">Estruturas (CSV)</button>
+      <button class="btn" id="xJson">Backup completo (JSON)</button>
+    </div>
+  </section>
+
+  <section id="equipe" hidden><div class="box"><h2>Equipe</h2><div id="users"></div></div></section>
+</main>
+
+<datalist id="codes"></datalist>
+<div id="toast" role="status" hidden></div>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
