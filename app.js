@@ -114,9 +114,9 @@ function page(name) {
 
 async function renderUsers() {
   try {
-    const users = ok(await sb.from('perfis').select('*').order('criado_em'));
-    $('users').innerHTML = users.map(u => `<div class="row"><div><div class="code">${esc(u.nome || u.email)}</div><div class="desc">${esc(u.email)} · ${u.admin ? 'administrador' : u.aprovado ? 'liberado' : 'aguardando aprovação'}</div></div>${
-      `<div class="acts"><button class="btn" data-rename="${u.id}" data-name="${esc(u.nome || '')}">Mudar nome</button>${u.id === me.id ? '' : `<button class="btn ${u.aprovado ? '' : 'main'}" data-user="${u.id}" data-ok="${!u.aprovado}">${u.aprovado ? 'Bloquear' : 'Aprovar'}</button><button class="btn" data-adm="${u.id}" data-ok="${!u.admin}" data-name="${esc(u.nome || u.email)}">${u.admin ? 'Remover administrador' : 'Tornar administrador'}</button><button class="btn danger" data-kill="${u.id}" data-name="${esc(u.nome || u.email)}">Excluir conta</button>`}</div>`}</div>`).join('');
+    const users = ok(await sb.rpc('listar_equipe'));
+    $('users').innerHTML = users.map(u => `<div class="row"><div><div class="code">${esc(u.nome || 'Sem nome')}</div><div class="desc">${u.email ? esc(u.email) + ' · ' : ''}${u.superadmin ? 'superadmin' : u.admin ? 'administrador' : u.aprovado ? 'liberado' : 'aguardando aprovação'}</div></div>${
+      u.superadmin && u.id !== me.id ? '' : `<div class="acts"><button class="btn" data-rename="${u.id}" data-name="${esc(u.nome || '')}">Mudar nome</button>${u.id === me.id ? '' : `<button class="btn ${u.aprovado ? '' : 'main'}" data-user="${u.id}" data-ok="${!u.aprovado}">${u.aprovado ? 'Bloquear' : 'Aprovar'}</button><button class="btn" data-adm="${u.id}" data-ok="${!u.admin}" data-name="${esc(u.nome || 'Sem nome')}">${u.admin ? 'Remover administrador' : 'Tornar administrador'}</button><button class="btn danger" data-kill="${u.id}" data-name="${esc(u.nome || 'Sem nome')}">Excluir conta</button>`}</div>`}</div>`).join('');
   } catch { $('users').innerHTML = '<p class="empty">Não foi possível carregar a equipe.</p>'; }
 }
 
@@ -283,7 +283,7 @@ $('out').onclick = async () => { await sb.auth.signOut({scope: 'local'}); localS
 
 async function profile() {
   try {
-    const p = ok(await sb.from('perfis').select('*').eq('id', userId).single());
+    const p = ok(await sb.from('perfis').select('id,nome,aprovado,admin,superadmin').eq('id', userId).single());
     if (!p.aprovado) {
       localStorage.removeItem(CACHE);
       $('auth').hidden = false;
