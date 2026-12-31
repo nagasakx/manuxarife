@@ -115,8 +115,8 @@ function page(name) {
 async function renderUsers() {
   try {
     const users = ok(await sb.rpc('listar_equipe'));
-    $('users').innerHTML = users.map(u => `<div class="row"><div><div class="code">${esc(u.nome || 'Sem nome')}</div><div class="desc">${u.email ? esc(u.email) + ' · ' : ''}${u.superadmin ? 'superadmin' : u.admin ? 'administrador' : u.aprovado ? 'liberado' : 'aguardando aprovação'}</div></div>${
-      u.superadmin && u.id !== me.id ? '' : `<div class="acts"><button class="btn" data-rename="${u.id}" data-name="${esc(u.nome || '')}">Mudar nome</button>${u.id === me.id ? '' : `<button class="btn ${u.aprovado ? '' : 'main'}" data-user="${u.id}" data-ok="${!u.aprovado}">${u.aprovado ? 'Bloquear' : 'Aprovar'}</button><button class="btn" data-adm="${u.id}" data-ok="${!u.admin}" data-name="${esc(u.nome || 'Sem nome')}">${u.admin ? 'Remover administrador' : 'Tornar administrador'}</button><button class="btn danger" data-kill="${u.id}" data-name="${esc(u.nome || 'Sem nome')}">Excluir conta</button>`}</div>`}</div>`).join('');
+    $('users').innerHTML = users.map(u => `<div class="row"><div><div class="code">${esc(u.nome || 'Sem nome')}</div><div class="desc">${u.email ? esc(u.email) + ' · ' : ''}${u.superadmin ? 'superadmin' : u.admin ? 'administrador' : u.aprovado ? (me.admin ? 'liberado' : 'usuário') : 'aguardando aprovação'}</div></div>${
+      (me.admin ? u.superadmin && u.id !== me.id : u.id !== me.id) ? '' : `<div class="acts"><button class="btn" data-rename="${u.id}" data-name="${esc(u.nome || '')}">Mudar nome</button>${u.id === me.id ? '' : `<button class="btn ${u.aprovado ? '' : 'main'}" data-user="${u.id}" data-ok="${!u.aprovado}">${u.aprovado ? 'Bloquear' : 'Aprovar'}</button><button class="btn" data-adm="${u.id}" data-ok="${!u.admin}" data-name="${esc(u.nome || 'Sem nome')}">${u.admin ? 'Remover administrador' : 'Tornar administrador'}</button><button class="btn danger" data-kill="${u.id}" data-name="${esc(u.nome || 'Sem nome')}">Excluir conta</button>`}</div>`}</div>`).join('');
   } catch { $('users').innerHTML = '<p class="empty">Não foi possível carregar a equipe.</p>'; }
 }
 
@@ -129,7 +129,6 @@ async function rename(id, current) {
   toast('Nome alterado.');
   if (!$('equipe').hidden) renderUsers();
 }
-$('myName').onclick = () => me && rename(me.id, me.nome || '');
 
 document.querySelector('nav').onclick = e => e.target.dataset.page && page(e.target.dataset.page);
 $('search').oninput = renderSearch;
@@ -304,7 +303,6 @@ async function profile() {
     if (saved?.me?.id !== userId) { say('Não foi possível carregar seu acesso. Verifique a internet.'); return false; }
     ({refs, parents, links, me} = saved);
   }
-  $('navTeam').hidden = !me.admin;
   return true;
 }
 
