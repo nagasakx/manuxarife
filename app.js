@@ -116,7 +116,7 @@ async function renderUsers() {
   try {
     const users = ok(await sb.from('perfis').select('*').order('criado_em'));
     $('users').innerHTML = users.map(u => `<div class="row"><div><div class="code">${esc(u.nome || u.email)}</div><div class="desc">${esc(u.email)} · ${u.admin ? 'administrador' : u.aprovado ? 'liberado' : 'aguardando aprovação'}</div></div>${
-      u.id === me.id ? '' : `<button class="btn ${u.aprovado ? 'danger' : 'main'}" data-user="${u.id}" data-ok="${!u.aprovado}">${u.aprovado ? 'Bloquear' : 'Aprovar'}</button>`}</div>`).join('');
+      u.id === me.id ? '' : `<div class="acts"><button class="btn ${u.aprovado ? '' : 'main'}" data-user="${u.id}" data-ok="${!u.aprovado}">${u.aprovado ? 'Bloquear' : 'Aprovar'}</button><button class="btn" data-adm="${u.id}" data-ok="${!u.admin}" data-name="${esc(u.nome || u.email)}">${u.admin ? 'Remover administrador' : 'Tornar administrador'}</button><button class="btn danger" data-kill="${u.id}" data-name="${esc(u.nome || u.email)}">Excluir conta</button></div>`}</div>`).join('');
   } catch { $('users').innerHTML = '<p class="empty">Não foi possível carregar a equipe.</p>'; }
 }
 
@@ -142,7 +142,15 @@ document.querySelector('main').addEventListener('click', e => {
     const row = {codigo: d.delref, descricao: refs[d.delref]};
     write(async () => ok(await sb.from('referencias').delete().eq('codigo', row.codigo)), 'Descrição excluída.', () => upsert('referencias', [row]));
   }
-  if (d.user) sb.from('perfis').update({aprovado: d.ok === 'true'}).eq('id', d.user).then(r => { toast(r.error ? 'Não foi possível alterar.' : 'Acesso atualizado.'); renderUsers(); });
+  const team = (request, msg) => request.then(r => { toast(r.error ? 'Não foi possível alterar: ' + r.error.message : msg); renderUsers(); });
+  if (d.user) team(sb.from('perfis').update({aprovado: d.ok === 'true'}).eq('id', d.user), 'Acesso atualizado.');
+  if (d.adm) {
+    const on = d.ok === 'true';
+    if (confirm(on ? `Tornar ${d.name} administrador? Essa pessoa poderá aprovar, bloquear e excluir contas, inclusive a sua.` : `Remover ${d.name} dos administradores?`))
+      team(sb.from('perfis').update(on ? {admin: true, aprovado: true} : {admin: false}).eq('id', d.adm), on ? 'Agora é administrador.' : 'Administrador removido.');
+  }
+  if (d.kill && confirm(`Excluir a conta de ${d.name}? Não dá para desfazer. As peças e estruturas cadastradas continuam.`))
+    team(sb.rpc('excluir_conta', {alvo: d.kill}), 'Conta excluída.');
 });
 
 $('editor').onchange = e => {
@@ -271,7 +279,14 @@ async function profile() {
       return false;
     }
     me = p;
-  } catch {
+  } catch (err) {
+    if (err.code === 'PGRST116') { // conta excluída
+      localStorage.removeItem(CACHE);
+      await sb.auth.signOut({scope: 'local'});
+      $('auth').hidden = false;
+      say('Essa conta não existe mais.');
+      return false;
+    }
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(CACHE)); } catch {}
     if (saved?.me?.id !== userId) { say('Não foi possível carregar seu acesso. Verifique a internet.'); return false; }
